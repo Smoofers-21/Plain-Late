@@ -1,0 +1,48 @@
+# Plain Late: my skill levels
+
+**Levels:** 1 = Show me, 2 = Guide me, 3 = Nudge me, 4 = On my own
+
+Starting levels are guesses, so change any that feel wrong. To move up a level, do the skill
+twice without much help, then explain it in your own words.
+
+## Technical
+
+| Skill | Level | Proof (pull request or note) |
+|---|---|---|
+| Python basics (functions, files, loops) | 2 | |
+| Virtual environments and packages | 1 | |
+| Calling APIs from Python | 1 | |
+| Handling errors and retries | 1 | |
+| SQL queries | 2 | |
+| Database design | 2 | |
+| Cleaning data with pandas | 1 | |
+| Charts and data exploration | 1 | |
+| Training and testing a model | 1 | |
+| Building an API with FastAPI | 1 | |
+| Automated tests (pytest) | 1 | |
+| Scheduled jobs | 1 | |
+| Docker | 1 | |
+| Deploying to Azure | 2 | |
+| Git branches and pull requests | 2 | |
+| Keeping keys and costs safe | 1 | |
+
+## On the job
+
+| Skill | Level | Proof |
+|---|---|---|
+| Breaking work into tickets | 2 | |
+| Estimating time | 1 | |
+| Reading errors and debugging | 2 | |
+| Reading documentation | 2 | |
+| Reviewing code | 1 | |
+| Checking AI output before using it | 2 | |
+| Writing technical docs | 2 | |
+| Explaining tradeoffs and decisions | 2 | |
+| Updates for non-technical people | 3 | |
+| Demoing my work | 3 | |
+
+## Log
+
+| Date | Ticket | Estimate | Actual | What I learned |
+|---|---|---|---|---|
+| | | | | |
