@@ -45,4 +45,4 @@ twice without much help, then explain it in your own words.
 
 | Date | Ticket | Estimate | Actual | What I learned |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-17 | #1 Check data sources | 2 hrs | 2 hrs 15 min | I learned that finding the right data is hard and then putting it into tickets has to be really detailed and thourough |
