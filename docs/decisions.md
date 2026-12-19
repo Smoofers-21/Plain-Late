@@ -1,3 +1,5 @@
 Weather api change: we switched becuase the old data didnt deliver 1-2 previous day forcast as this new data does. it allows us to not train on future data but keep the model honest with no leaks
 
-Removed gusts and visabilty from api call due to it not being in the updated model. but the new model has old 1-2 day previous forcast data which is what we want
+Removed gusts and visabilty from api call due to it not being in the updated data source. but the new source has old 1-2 day previous forcast data which is what we want
+
+If delay probablity is asked before certain forecast times, the model will only take the previous forecast that was available at the time. if not the model will be using data that would not be available in the real world. For any prediction made more than 24 hours before the flight, only the _previous_day2 columns are allowed. _previous_day1 doesn't exist yet at that point.

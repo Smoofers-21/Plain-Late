@@ -12,7 +12,7 @@ I update this section at the end of each session.
 
 - **Week:** 1 (data)
 - **old ticket:** #1, check the three data sources (DONE)
-- **current ticket:** load flights and weather into Postgres
+- **current ticket:** #3 load flights and weather into Postgres
 
 ## Setup
 
