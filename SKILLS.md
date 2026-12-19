@@ -30,7 +30,7 @@ twice without much help, then explain it in your own words.
 
 | Skill | Level | Proof |
 |---|---|---|
-| Breaking work into tickets | 2 | |
+| Breaking work into tickets | 1 | |
 | Estimating time | 1 | |
 | Reading errors and debugging | 2 | |
 | Reading documentation | 2 | |

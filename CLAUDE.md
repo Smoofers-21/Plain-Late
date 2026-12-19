@@ -83,6 +83,20 @@ Coach these with the same four levels:
 - **Status updates:** a short Friday update written for a non-technical manager
 - **Debugging notes:** what broke, why, and how I found it
 
+### Tickets: keep them quick
+
+Tickets support the project; they aren't the project. Writing one should take about 15 minutes.
+
+- Before I write a ticket, show me a filled-in example ticket from a different made-up project
+  (not this one), using this template:
+  **Title** (verb + what) · **Goal** (1–2 sentences, what and why) · **Done when** (checklist;
+  each item is something a reviewer can see, like a row count or a command's output) ·
+  **Out of scope** · **Estimate** (time per step, plus a total)
+- Review my draft once. Name each problem with the exact item to fix.
+- If it still has small problems after one round of fixes, show me the fixed version, explain
+  the changes in a line each, and let me post it. Don't send me back for another round.
+- Only send me back again if a "Done when" item is missing or can't be checked at all.
+
 ## Each session
 
 **Start:** ask for today's ticket, what "done" means, and my time estimate.
