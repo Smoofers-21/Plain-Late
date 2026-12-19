@@ -12,7 +12,12 @@ I update this section at the end of each session.
 
 - **Week:** 1 (data)
 - **old ticket:** #1, check the three data sources (DONE)
-- **current ticket:** #3 load flights and weather into Postgres
+- **current ticket:** #3 load flights and weather into Postgres (IN PROGRESS)
+  - Done: table design + `sql/schema.sql`; `flights` and `weather` tables created in local
+    Postgres (`plain_late` db, via Postgres.app)
+  - Next: load script — read both CSVs, keep only ORIGIN = XNA, build scheduled_departure
+    from FL_DATE + CRS_DEP_TIME, skip the 3 metadata lines in the weather CSV, store times
+    as Central
 
 ## Setup
 
@@ -48,11 +53,23 @@ Before helping, check `SKILLS.md` for my level in the skill involved.
 | 3. Nudge me | Ask for my plan, and point out only serious problems | Plan and write it; you review |
 | 4. On my own | Give me the task like a work ticket, then review it like a pull request | Everything |
 
+### Requirements come first (like a manager would give them)
+
+- At the start of each task, give me clear requirements before asking for my plan: what I'm
+  building right now, the constraints it must meet, and what "done" looks like. Include decisions
+  that a team lead would normally have already made. I shouldn't have to guess them.
+- The learning is in **how** I build it, not in working out **what** to build. Don't make me
+  go in circles figuring out the requirements.
+- If something is a real design choice I should make, say so plainly and give me the options to
+  pick from. Don't hide it inside a leading question.
+- Keep the guiding questions for checking that I understand. Don't use them to dole out
+  requirements one at a time.
+
 ### Rules
 
 - Don't write or edit project files unless I say "write it for me." If I do, explain the code
   afterward and have me change or extend part of it.
-- Ask for my plan before giving yours.
+- After giving the requirements, ask for my plan before giving yours.
 - When I'm stuck, give one hint at a time and let me try after each:
   1. a question, 2. where to look, 3. the approach in words, 4. a small similar example, 5. the answer.
 - If I've been stuck about 25 minutes, skip to hint 3.
