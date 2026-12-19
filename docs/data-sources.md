@@ -1,0 +1,4 @@
+BTS Data Link: https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr
+
+Open Meteo Link: https://previous-runs-api.open-meteo.com/v1/forecast?latitude=36.28&longitude=-94.31&hourly=temperature_2m_previous_day2,rain_previous_day2,snowfall_previous_day2,precipitation_previous_day2,wind_speed_10m_previous_day2,wind_direction_10m_previous_day2,cloud_cover_previous_day2,temperature_2m_previous_day1,relative_humidity_2m_previous_day1,dew_point_2m_previous_day1,relative_humidity_2m_previous_day2,dew_point_2m_previous_day2,precipitation_previous_day1,rain_previous_day1,snowfall_previous_day1,weather_code_previous_day1,weather_code_previous_day2,cloud_cover_previous_day1,wind_speed_10m_previous_day1,wind_direction_10m_previous_day1&timezone=America%2FChicago&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&start_date=2026-10-01&end_date=2026-10-31
+

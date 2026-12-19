@@ -11,8 +11,8 @@ before version 1 is live.
 I update this section at the end of each session.
 
 - **Week:** 1 (data)
-- **Current ticket:** #1, check the three data sources
-- **Next:** load flights and weather into Postgres
+- **old ticket:** #1, check the three data sources (DONE)
+- **current ticket:** #3 load flights and weather into Postgres
 
 ## Setup
 
