@@ -5,3 +5,5 @@ Removed gusts and visabilty from api call due to it not being in the updated dat
 If delay probablity is asked before certain forecast times, the model will only take the previous forecast that was available at the time. if not the model will be using data that would not be available in the real world. For any prediction made more than 24 hours before the flight, only the _previous_day2 columns are allowed. _previous_day1 doesn't exist yet at that point.
 
 weather values allow nulls so a gap in the forecast data doesn't block the load; gaps get handled during cleaning.
+
+if a row changes in a newer BTS file, the old version stays in the database
