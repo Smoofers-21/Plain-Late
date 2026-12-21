@@ -30,7 +30,7 @@ twice without much help, then explain it in your own words.
 
 | Skill | Level | Proof |
 |---|---|---|
-| Breaking work into tickets | 2 | |
+| Breaking work into tickets | 1 | |
 | Estimating time | 1 | |
 | Reading errors and debugging | 2 | |
 | Reading documentation | 2 | |
@@ -46,3 +46,5 @@ twice without much help, then explain it in your own words.
 | Date | Ticket | Estimate | Actual | What I learned |
 |---|---|---|---|---|
 | 2026-12-17 | #1 Check data sources | 2 hrs | 2 hrs 15 min | I learned that finding the right data is hard and then putting it into tickets has to be really detailed and thourough |
+| 2026-12-19 | #3 load flights and weather into postgres | 1 hr | 1 hr 15 min | i revised my sql schema making as well as learned how to use psql directly on my computer to run and make databases. i also practiced making a database and designing tables and column types |
+| 2026-12-20 | #3 load script (scripts/load_data.py) | 1.5 hrs | 2hrs | i learned some of the comands used in pd that help us move the data into psql and how to debug errors. i also reviwed some of the core concepts such as rename and drop. |
