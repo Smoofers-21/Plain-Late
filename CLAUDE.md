@@ -18,7 +18,11 @@ I update this section at the end of each session.
       via Postgres.app): 1449 XNA flights, 744 weather hours. Times stored as America/Chicago.
     - A second run skips duplicates (ON CONFLICT DO NOTHING, see `docs/decisions.md`).
     - DB connection comes from `DATABASE_URL` in `.env` (not committed)
-- **current ticket:** #4, not written yet. Draft it next session start (or end of this one).
+- **current ticket:** #5 download monthly BTS and Open-Meteo data (NOT STARTED)
+  - Branch: `5-download-data`
+  - First step: check how far back Open-Meteo's previous_day1/day2 forecasts go
+  - Note: GitHub issues and PRs share numbers, so the "load many months" ticket gets a new
+    number when written
 
 ## Setup
 
