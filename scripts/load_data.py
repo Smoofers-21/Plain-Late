@@ -1,4 +1,18 @@
+import os
 import pandas as pd
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+from sqlalchemy.dialects.postgresql import insert
+
+load_dotenv()
+engine = create_engine(os.environ["DATABASE_URL"])
+
+def insert_skip_duplicates(pd_table, conn, keys, data_iter):
+    rows = [dict(zip(keys, row)) for row in data_iter]
+    stmt = insert(pd_table.table).values(rows).on_conflict_do_nothing()
+    conn.execute(stmt)
+
+
 
 #Load the dataset
 df = pd.read_csv("data/raw/flights/T_ONTIME_REPORTING.csv", dtype={"CRS_DEP_TIME": str})
@@ -76,7 +90,10 @@ weather_df = weather_df.rename(columns={"time": "forecast_hour",
     "wind_direction_10m_previous_day1 (°)": "wind_dir_deg_day1",
     "wind_direction_10m_previous_day2 (°)": "wind_dir_deg_day2"})
 
+with engine.begin() as conn:
+    df.to_sql("flights", conn, if_exists="append", index=False,method=insert_skip_duplicates)
+    weather_df.to_sql("weather", conn, if_exists="append", index=False,method=insert_skip_duplicates)
 
-
-# 744 weather tables (24hrs * 31 days) in the dataset
-# 1449 XNA flights in the dataset
+with engine.connect() as conn:
+    print("Weather records:", conn.execute(text("SELECT COUNT(*) FROM weather")).scalar())
+    print("Flight records:", conn.execute(text("SELECT COUNT(*) FROM flights")).scalar())

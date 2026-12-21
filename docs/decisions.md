@@ -7,3 +7,6 @@ If delay probablity is asked before certain forecast times, the model will only 
 weather values allow nulls so a gap in the forecast data doesn't block the load; gaps get handled during cleaning.
 
 if a row changes in a newer BTS file, the old version stays in the database
+
+Load script skips rows that already exist (ON CONFLICT DO NOTHING) instead of clearing the tables and reloading. Tradeoff: if a row changes in a newer BTS file, the old version stays in the database.
+

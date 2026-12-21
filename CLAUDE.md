@@ -11,13 +11,14 @@ before version 1 is live.
 I update this section at the end of each session.
 
 - **Week:** 1 (data)
-- **old ticket:** #1, check the three data sources (DONE)
-- **current ticket:** #3 load flights and weather into Postgres (IN PROGRESS)
-  - Done: table design + `sql/schema.sql`; `flights` and `weather` tables created in local
-    Postgres (`plain_late` db, via Postgres.app)
-  - Next: load script — read both CSVs, keep only ORIGIN = XNA, build scheduled_departure
-    from FL_DATE + CRS_DEP_TIME, skip the 3 metadata lines in the weather CSV, store times
-    as Central
+- **old tickets:**
+  - #1, check the three data sources (DONE)
+  - #3 load flights and weather into Postgres (DONE)
+    - `scripts/load_data.py` loads October 2026 data into local Postgres (`plain_late` db,
+      via Postgres.app): 1449 XNA flights, 744 weather hours. Times stored as America/Chicago.
+    - A second run skips duplicates (ON CONFLICT DO NOTHING, see `docs/decisions.md`).
+    - DB connection comes from `DATABASE_URL` in `.env` (not committed)
+- **current ticket:** #4, not written yet. Draft it next session start (or end of this one).
 
 ## Setup
 
