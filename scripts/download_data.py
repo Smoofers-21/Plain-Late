@@ -4,13 +4,14 @@ import pandas as pd
 import requests
 import os
 import calendar
+import time
 
 def download_flights(year, month):
     final_path = f"data/raw/flights/flights_{year}_{month:02d}.csv"
 
     if os.path.exists(final_path):
         print(f"file already exists: {final_path}")
-        return
+        return "skipped"
 
 
     print(f"downloading data for {year}-{month:02d}")
@@ -33,6 +34,7 @@ def download_flights(year, month):
     os.replace(draft_path, final_path)
 
     print(f"downloaded {len(flights)} rows for {year}-{month:02d}")
+    return "saved"
 
 
 def download_weather(year, month):
@@ -40,7 +42,7 @@ def download_weather(year, month):
 
     if os.path.exists(final_path):
         print(f"file already exists: {final_path}")
-        return
+        return "skipped"
 
     print(f"downloading weather data for {year}-{month:02d}")
 
@@ -93,7 +95,33 @@ def download_weather(year, month):
     os.replace(draft_path, final_path)
 
     print(f"saved weather for {year}-{month:02d}")
+    return "saved"
 
 
-download_flights(2024, 2)
-download_weather(2024, 2)
+months = []
+
+for year in range(2023, 2027):
+    for month in range(1, 13):
+        if (year, month) >= (2024, 2) and (year, month) <= (2026, 10):
+            months.append((year, month))
+
+print(len(months), months[0], months[-1])
+
+counts = {"saved": 0, "skipped": 0}
+failed = []
+
+for year, month in months:
+    for download in (download_flights, download_weather):
+        try:
+            result = download(year,month)
+            counts[result] += 1
+        except Exception as error:
+            result = "failed"
+            failed.append((year, month, download.__name__))
+            print(f"failed to download {download.__name__} for {year}-{month:02d}: {error}")
+
+        if result != "skipped":
+            time.sleep(1)
+
+print(counts)
+print("failed downloads:", failed)
