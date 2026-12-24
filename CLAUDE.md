@@ -18,19 +18,19 @@ I update this section at the end of each session.
       via Postgres.app): 1449 XNA flights, 744 weather hours. Times stored as America/Chicago.
     - A second run skips duplicates (ON CONFLICT DO NOTHING, see `docs/decisions.md`).
     - DB connection comes from `DATABASE_URL` in `.env` (not committed)
-- **current ticket:** #5 download monthly BTS and Open-Meteo data (IN PROGRESS)
-  - Branch: `5-download-data`
-  - Start month is February 2024 (see `docs/data-sources.md`): 33 files per folder, 66 total,
-    through October 2026
-  - `scripts/download_data.py` is written and tested on two months (February 2024 saved, skipping
-    and failure handling work). It keeps XNA departures only, with all BTS columns and names.
-  - Next step: run the full download (`caffeinate -i python scripts/download_data.py`), check the
-    file and row counts, run it again to confirm it skips all 66, then open the pull request
-  - For the next ticket: `load_data.py` must read the new BTS column names and date format
-    (mapping table in `docs/data-sources.md`)
-  - `scripts/forecast_check.py` is throwaway; don't commit it
-  - Note: GitHub issues and PRs share numbers, so the "load many months" ticket gets a new
-    number when written
+  - #5 download monthly BTS and Open-Meteo data (DONE, PR #6)
+    - `scripts/download_data.py` saves 33 flights files and 33 weather files to `data/raw/`,
+      February 2024 (see `docs/data-sources.md`) through October 2026. Existing files are skipped.
+    - Checked: 38,341 XNA flights and 24,096 weather hours, with no missing hours or duplicates.
+      Only the rain columns have empty values.
+    - Flights files keep XNA departures only, with all BTS columns and names.
+- **current ticket:** #7 load all months into Postgres (NOT STARTED)
+  - `load_data.py` must read the new BTS column names and date format (mapping table in
+    `docs/data-sources.md`)
+  - Open-Meteo times are always UTC-6, so they're an hour early during daylight saving time.
+    The October 2026 weather rows already in Postgres are wrong because of this.
+  - Empty both tables once, then reload everything
+  - Start Postgres.app first
 
 ## Setup
 

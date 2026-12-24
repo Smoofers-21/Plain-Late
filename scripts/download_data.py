@@ -106,6 +106,8 @@ for year in range(2023, 2027):
             months.append((year, month))
 
 print(len(months), months[0], months[-1])
+os.makedirs("data/raw/flights", exist_ok=True)
+os.makedirs("data/raw/weather", exist_ok=True)
 
 counts = {"saved": 0, "skipped": 0}
 failed = []
