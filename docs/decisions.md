@@ -10,3 +10,5 @@ if a row changes in a newer BTS file, the old version stays in the database
 
 Load script skips rows that already exist (ON CONFLICT DO NOTHING) instead of clearing the tables and reloading. Tradeoff: if a row changes in a newer BTS file, the old version stays in the database.
 
+We use central time for flights because the data adjusts for daylights saving time, and -6 for weather because the data doesnt adjust for dst. Flight times come from BTS. Weather times come from Open-Meteo, which are always UTC-6, so the script labels them with tz_localize("-06:00"). Labeling them as Central time would make the weather an hour off during daylight saving time.
+
