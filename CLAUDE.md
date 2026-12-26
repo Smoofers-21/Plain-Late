@@ -14,8 +14,8 @@ I update this section at the end of each session.
 - **old tickets:**
   - #1, check the three data sources (DONE)
   - #3 load flights and weather into Postgres (DONE)
-    - `scripts/load_data.py` loads October 2026 data into local Postgres (`plain_late` db,
-      via Postgres.app): 1449 XNA flights, 744 weather hours. Times stored as America/Chicago.
+    - First version of `scripts/load_data.py`: October 2026 only, into local Postgres
+      (`plain_late` db, via Postgres.app). Replaced by #7.
     - A second run skips duplicates (ON CONFLICT DO NOTHING, see `docs/decisions.md`).
     - DB connection comes from `DATABASE_URL` in `.env` (not committed)
   - #5 download monthly BTS and Open-Meteo data (DONE, PR #6)
@@ -24,13 +24,15 @@ I update this section at the end of each session.
     - Checked: 38,341 XNA flights and 24,096 weather hours, with no missing hours or duplicates.
       Only the rain columns have empty values.
     - Flights files keep XNA departures only, with all BTS columns and names.
-- **current ticket:** #7 load all months into Postgres (NOT STARTED)
-  - `load_data.py` must read the new BTS column names and date format (mapping table in
-    `docs/data-sources.md`)
-  - Open-Meteo times are always UTC-6, so they're an hour early during daylight saving time.
-    The October 2026 weather rows already in Postgres are wrong because of this.
-  - Empty both tables once, then reload everything
-  - Start Postgres.app first
+  - #7 load all months into Postgres (DONE, PR #8)
+    - `scripts/load_data.py` loads every `flights_*.csv` and `weather_*.csv` in `data/raw/`,
+      1,000 rows per insert. Start Postgres.app first.
+    - Checked: 38,341 flights and 24,096 weather hours, February 2024 through October 2026.
+      A second run leaves both counts the same.
+    - Flight times are read as America/Chicago. Open-Meteo times are always UTC-6, so they're
+      read as `-06:00` (see `docs/decisions.md`).
+- **current ticket:** none yet, write the next one
+  - Small fix to include: `docs/columns_types_database.md` still lists the old BTS column names
 
 ## Setup
 
