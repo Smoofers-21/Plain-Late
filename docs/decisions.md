@@ -12,3 +12,11 @@ Load script skips rows that already exist (ON CONFLICT DO NOTHING) instead of cl
 
 We use central time for flights because the data adjusts for daylights saving time, and -6 for weather because the data doesnt adjust for dst. Flight times come from BTS. Weather times come from Open-Meteo, which are always UTC-6, so the script labels them with tz_localize("-06:00"). Labeling them as Central time would make the weather an hour off during daylight saving time.
 
+
+We plan to use FlightAware for both upcoming flights and the results we score against. BTS can't give us upcoming flights because it runs about 2 months behind. FlightAware's `scheduled_departures` lookup reaches 2 days ahead, which matches version 1.
+
+We look up the whole airport instead of one flight at a time. FlightAware charges $0.005 per page of up to 15 flights, and XNA averages about 38 flights a day. One lookup per flight would cost about $5.75 a month, over the $5 free credit. Whole-airport lookups once a day cost about $1.35 a month: $0.45 for results and $0.90 for the next 2 days of flights. Tradeoff: both jobs share the same $5, so checking more often uses it up faster, and the code needs a hard cap.
+
+Other options we looked at: Aviationstack (future flights need a paid plan, about $50 a month), AeroDataBox (free limit is unclear), and guessing from past BTS schedules (free, but misses schedule changes and new flights).
+
+Still to check: that the Personal plan allows `scheduled_departures`. One test call will tell us.
